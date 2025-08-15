@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bitcoin Price Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 40px;
+            width: 400px;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            font-weight: 600;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
+
+        input, select {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        input::placeholder {
+            color: #ddd;
+        }
+
+        select option {
+            color: black;
+        }
+
+        button {
+            background: #00c9a7;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #02b08b;
+        }
+
+        .prediction-result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ffc8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Bitcoin Closing Price Predictor</h1>
+
+        <form method="POST" action="/predict">
+            <input type="number" step="any" name="open" placeholder="Open Price" required>
+            <input type="number" step="any" name="high" placeholder="High Price" required>
+            <input type="number" step="any" name="low" placeholder="Low Price" required>
+            <input type="number" step="any" name="volume" placeholder="Volume" required>
+            <input type="number" name="year" placeholder="Year (e.g., 2025)" required>
+            <input type="number" name="month" placeholder="Month (1–12)" required>
+            <input type="number" name="day" placeholder="Day (1–31)" required>
+            <select name="is_quarter_end" required>
+                <option value="">Is Quarter End?</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+        <div class="prediction-result">
+            {{ prediction }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
